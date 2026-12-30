@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Continue to Trackzio</title>
+</head>
+<body>
+<a id="destination" href="../privacy-policy-insecto-ai-1/index.html">Continue to Trackzio</a>
+<script>
+  const base = new URL(location.href);
+  if (!base.pathname.endsWith('/') && !base.pathname.endsWith('/index.html')) base.pathname += '/';
+  const target = new URL(document.getElementById('destination').getAttribute('href'), base);
+  if (target.origin === base.origin) {
+    target.search = base.search;
+    if (!target.hash) target.hash = base.hash;
+  }
+  location.replace(target.href);
+</script>
+</body>
+</html>

@@ -1,8 +1,0 @@
-[build]
-  command = "npm run validate && npm run build"
-  publish = ".next"
-
-[build.environment]
-  NODE_VERSION = "18"
-
-# Force production rebuild so Shroomzy Play URL + FAQs go live
