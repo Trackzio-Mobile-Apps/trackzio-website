@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trackzio content checks</title>
+<style>
+body{font:16px/1.6 system-ui;color:#12372b;max-width:52rem;margin:7vh auto;padding:1rem;background:#faf9f5}
+button{background:#064e3b;color:white;font:inherit;border:0;border-radius:1rem;padding:.65rem 1.3rem;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>Trackzio content checks</h1>
+<p>Choose the folder containing the homepage in desktop Chrome or Edge. This reads the listed pages and sitemap locally. It does not upload or change files.</p>
+<button id="check">Choose site folder</button>
+<pre id="result" role="status"></pre>
+<script>
+const pages = ["index.html", "404.html", "about/index.html", "account-deletion/index.html", "antiqzy-terms-of-service/index.html", "banknote-terms/index.html", "blog/index.html", "careers/index.html", "coinzy-terms/index.html", "habit-eazy:-terms/index.html", "help/index.html", "partners/index.html", "plantzy-terms-of-service/index.html", "privacy/index.html", "privacy-policy-antiqzy-ai/index.html", "privacy-policy-banknote/index.html", "privacy-policy-coinzy/index.html", "privacy-policy-habit-eazy-1/index.html", "privacy-policy-insecto-ai-1/index.html", "privacy-policy-plantzy-ai/index.html", "privacy-policy-rockzy-ai/index.html", "privacy-policy-shroomzy-ai/index.html", "rockzy-terms-of-service/index.html", "shroomzy-terms-of-service/index.html", "terms-for-insecto-ai/index.html", "trackzio-terms/index.html", "apps/antiqzy/index.html", "apps/banknotes/index.html", "apps/coinzy/index.html", "apps/habiteazy/index.html", "apps/insecto/index.html", "apps/plantzy/index.html", "apps/rockzy/index.html", "apps/shroomzy/index.html", "blog/ai-helping-love-nature/index.html", "blog/building-trackzio-never-finished/index.html", "blog/data-to-discovery-ai-nature/index.html", "blog/hidden-cost-of-overthinking/index.html", "blog/manage-time-everything-urgent/index.html", "blog/psychology-behind-great-apps/index.html", "blog/simplicity-advantage-tech/index.html", "blog/small-habits-beat-big-resolutions/index.html", "blog/stay-consistent-without-motivation/index.html", "blog/what-goes-into-every-update/index.html"];
+const result = document.getElementById('result');
+async function checkSite(read) {
+  const issues = [];
+  const sitemap = new DOMParser().parseFromString(await read('sitemap.xml'), 'application/xml');
+  const published = new Set([...sitemap.querySelectorAll('loc')].map(loc => new URL(loc.textContent).pathname));
+  const expected = new Set(pages.filter(p => p === 'index.html' || p.startsWith('apps/') || p.startsWith('blog/') ||
+    ['help','privacy','partners','about','trackzio-terms','careers'].includes(p.split('/')[0]))
+    .map(p => '/' + p.replace(/\/?index\.html$/, '')));
+  for (const path of published) if (!expected.has(path)) issues.push('Unlisted sitemap page ' + path);
+  for (const path of expected) if (!published.has(path)) issues.push('Missing sitemap entry ' + path);
+  const footerGroups = {"apps/antiqzy/index.html": "apps/antiqzy/index.html", "privacy-policy-antiqzy-ai/index.html": "apps/antiqzy/index.html", "antiqzy-terms-of-service/index.html": "apps/antiqzy/index.html", "apps/banknotes/index.html": "apps/banknotes/index.html", "privacy-policy-banknote/index.html": "apps/banknotes/index.html", "banknote-terms/index.html": "apps/banknotes/index.html", "apps/coinzy/index.html": "apps/coinzy/index.html", "privacy-policy-coinzy/index.html": "apps/coinzy/index.html", "coinzy-terms/index.html": "apps/coinzy/index.html", "apps/habiteazy/index.html": "apps/habiteazy/index.html", "privacy-policy-habit-eazy-1/index.html": "apps/habiteazy/index.html", "habit-eazy%3A-terms/index.html": "apps/habiteazy/index.html", "apps/insecto/index.html": "apps/insecto/index.html", "privacy-policy-insecto-ai-1/index.html": "apps/insecto/index.html", "terms-for-insecto-ai/index.html": "apps/insecto/index.html", "apps/plantzy/index.html": "apps/plantzy/index.html", "privacy-policy-plantzy-ai/index.html": "apps/plantzy/index.html", "plantzy-terms-of-service/index.html": "apps/plantzy/index.html", "apps/rockzy/index.html": "apps/rockzy/index.html", "privacy-policy-rockzy-ai/index.html": "apps/rockzy/index.html", "rockzy-terms-of-service/index.html": "apps/rockzy/index.html", "apps/shroomzy/index.html": "apps/shroomzy/index.html", "privacy-policy-shroomzy-ai/index.html": "apps/shroomzy/index.html", "shroomzy-terms-of-service/index.html": "apps/shroomzy/index.html"};
+  const menus = new Map();
+  const articles = await read('ui.js');
+  for (const file of pages) {
+    const template = document.createElement('template');
+    template.innerHTML = await read(file);
+    const doc = template.content;
+    for (const area of ['header','footer']) {
+      const links = [...doc.querySelectorAll(area + ' a')].map(link => {
+        const href = link.getAttribute('href');
+        if (href.startsWith('#')) return href;
+        const target = new URL(href, 'https://trackzio.com/' + file);
+        return link.textContent.trim() + ' ' + target.href;
+      });
+      const key = area === 'footer' ? footerGroups[file.replace(':','%3A')] || 'homepage' : area;
+      if (!links.length) issues.push(file + ' missing ' + area);
+      
+      if (!menus.has(key)) menus.set(key, links.join('|'));
+      if (links.join('|') !== menus.get(key)) issues.push(file + ' check shared ' + area + ' (' + key + ')');
+    }
+    if (file.startsWith('blog/') && file.split('/').length === 3) {
+      const title = doc.querySelector('h1')?.textContent.trim();
+      if (!articles.includes(JSON.stringify(file.split('/')[1])) || !articles.includes(JSON.stringify(title)))
+        issues.push(file + ' check preview title and slug in ui.js');
+    }
+    for (const block of doc.querySelectorAll('script[type="application/ld+json"]')) {
+      try { JSON.parse(block.textContent); } catch { issues.push(file + ' invalid structured data'); }
+    }
+  }
+  return pages.length + ' pages checked. ' + issues.length + ' differences.\n' + issues.join('\n');
+}
+document.getElementById('check').onclick = async () => {
+  try {
+    const folder = await window.showDirectoryPicker({mode:'read'});
+    result.textContent = 'Checking…';
+    result.textContent = await checkSite(async path => {
+      let parent = folder;
+      const parts = path.split('/');
+      const file = parts.pop();
+      for (const part of parts) parent = await parent.getDirectoryHandle(part);
+      return (await (await parent.getFileHandle(file)).getFile()).text();
+    });
+  } catch (error) { result.textContent = error.message; }
+};
+</script>
+</html>
