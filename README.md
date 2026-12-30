@@ -1,73 +1,27 @@
-# Welcome to your Lovable project
+# Trackzio
 
-## Project info
+Double-click `index.html` to browse locally. Keep the folders together. No server, package install or build step is needed. Refresh after editing HTML, CSS or JavaScript.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Pages use relative URLs and explicit `index.html` links. Shared navigation and footer markup repeat across pages. The `data-page` attribute identifies the page for scripts even when opened from disk. For a new page, match the relative path depth and set this attribute.
 
-## How can I edit this code?
+For optional HTTP testing, run `python3 -B server.py` with Python 3.9+ and visit http://127.0.0.1:3000/. Only use this development server locally. Never publish the whole workspace. Keep `.backup/`, Git metadata, server code and evidence private. Legacy redirects and custom 404 handling require host support.
 
-There are several ways of editing your application.
+## Forms
 
-**Use Lovable**
+Without endpoints, the partner and account-deletion forms validate input and prepare an unsent draft. Visitors can review it and open their email app or copy the text to contact developer@trackzio.com. No application or deletion is recorded by the site. Email delivery requires a mail provider. Help keeps its email link.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Location defaults to the browser locale and can be changed manually. The optional location button requests permission and uses BigDataCloud online. It never needs a local server.
 
-Changes made via Lovable will be committed automatically to this repo.
+For a static host, define public values on `window.TRACKZIO_CONFIG` before loading `forms.js`. The endpoints must accept requests from the site origin. Never expose secrets in browser code. The optional Python server supplies these public settings from its environment when serving `forms.js`.
 
-**Use your preferred IDE**
+- `NEXT_PUBLIC_PARTNER_APPLICATION_ENDPOINT` selects the partner endpoint. The local handler is `/api/partner-application`.
+- `NEXT_PUBLIC_ACCOUNT_DELETION_ENDPOINT` and `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` enable the account deletion workflow.
+- Keep `GOOGLE_SHEETS_WEBHOOK_URL` and `GOOGLE_SHEETS_WEBHOOK_SECRET` server-side. Without these, the local partner API simulates success in development and fails closed when `NODE_ENV=production`. A simulated success saves no application.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+The Help form opens the visitor's email client. No live submissions were made during migration.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Static distribution
 
-Follow these steps:
+Extract `releases/Trackzio-static.zip` and open `index.html`. The archive contains only public site files. Preserve the folder structure. Some legacy paths contain colons and require a compatible filesystem. Local fallback pages preserve internal queries and fragments. A host must map directory indexes and serve `404.html` for unknown URLs. HTTP status codes require hosting support.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+After editing content, open `check-site.html` in desktop Chrome or Edge, select the site root and check the shared navigation, footer groups, article titles, structured data and sitemap. This local helper is separate from the public ZIP. Update its page list when adding pages. Repackage after edits.

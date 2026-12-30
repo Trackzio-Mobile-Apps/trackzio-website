@@ -1,0 +1,17 @@
+Both draft previews passed, no messages sent
+Entrance and cue counts 1 1
+Desktop hover, click, Escape passed
+FAQ keyboard passed
+hero_discover_story {}
+footer_linkedin_click {}
+hiring_form_open {'role': "Data Analyst & Founder's Office Intern"}
+app_detail_other_app_click {'to_app': 'banknotes', 'app_name': 'Banknote'}
+coinzy_android_download {'app_name': 'Coinzy - Coin AI Identification'}
+errors []
+Mocked location lookup and rounding passed
+App screenshots carousel pause and restart passed
+Coinzy reviews pause and restart passed
+External link checked without network /webapp/coinzy
+52 local requests reached the expected destination with query and fragment
+44 pages checked. 0 maintenance differences.
+ZIP integrity check passed. Extracted copy matched the workspace offline results for all 88 checks.
