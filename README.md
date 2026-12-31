@@ -25,3 +25,5 @@ The Help form opens the visitor's email client. No live submissions were made du
 Extract `releases/Trackzio-static.zip` and open `index.html`. The archive contains only public site files. Preserve the folder structure. Some legacy paths contain colons and require a compatible filesystem. Local fallback pages preserve internal queries and fragments. A host must map directory indexes and serve `404.html` for unknown URLs. HTTP status codes require hosting support.
 
 After editing content, open `check-site.html` in desktop Chrome or Edge, select the site root and check the shared navigation, footer groups, article titles, structured data and sitemap. This local helper is separate from the public ZIP. Update its page list when adding pages. Repackage after edits.
+
+The migration work lives on branch `migration/static-site`; pull request #40 tracks its merge into `main`.
