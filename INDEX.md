@@ -17,3 +17,4 @@ Open `index.html` directly from disk. No server or npm required. Page scripts us
 - Responsive WebP files live in assets/responsive/. The imageWidths table in ui.js covers dynamic articles and careers. Recheck widths and srcsets after replacing source assets.
 - forms.js provides local email drafts when endpoints are absent. Location lookup is opt-in. site.js handles entry animations and tracking. ui.js handles accordion keys and carousel delays.
 - check-site.html is an offline maintenance check. releases/Trackzio-static.zip is the tested public snapshot. Keep the checker, project notes, Python code, evidence and private backup out of public packages.
+- `migration/static-site` is tracked by PR #40 against `main`. Netlify `trackziowebap` deploy checks currently fail with "Deploy failed" on commit `f26830f`.
